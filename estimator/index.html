@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utility Rebate Estimator - ZeroHand Labs</title>
+<link rel="canonical" href="https://zerohandlabs.com/estimator/">
+<meta name="description" content="Free estimator for commercial contractors. Pick your utility, enter your lighting or HVAC job size, and see the rebate estimate from published program rates. The audit that confirms it is free.">
+<style>
+  :root { --ink:#14181d; --muted:#5b6672; --line:#d9dee5; --accent:#0b6e4f; --warn:#b3540a; --bg:#f6f7f9; --card:#ffffff; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 18px 48px; }
+  h1 { font-size: 26px; margin: 0 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 22px; line-height: 1.5; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin-bottom: 16px; }
+  .card h2 { font-size: 16px; margin: 0 0 12px; }
+  label { display:block; font-size: 13px; font-weight: 600; margin: 12px 0 5px; }
+  label:first-of-type { margin-top: 0; }
+  input, select { width: 100%; padding: 9px 10px; font-size: 15px; border: 1px solid var(--line); border-radius: 6px; background:#fff; color:var(--ink); }
+  .row { display: flex; gap: 12px; }
+  .row > div { flex: 1; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 5px; line-height: 1.45; }
+  .results { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat { border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+  .stat .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .stat .v { font-size: 24px; font-weight: 700; margin-top: 4px; overflow-wrap:anywhere; }
+  .stat .n { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+  .big { border-color: var(--accent); }
+  .formula { font-size: 13px; background: #eef4f1; border-radius: 6px; padding: 10px 12px; line-height: 1.55; }
+  .gate { font-size: 13px; background: #fdf3ec; border-radius: 6px; padding: 10px 12px; line-height: 1.55; margin-top: 12px; }
+  .cta { font-size: 14px; line-height: 1.55; }
+  .cta a { color: var(--accent); font-weight: 700; }
+  .foot { font-size: 12px; color: var(--muted); line-height: 1.55; margin-top: 18px; }
+  @media (max-width: 560px) { .results { grid-template-columns: 1fr; } .row { flex-direction: column; gap: 0; } }
+
+  input { min-height:48px; font-size:16px; }
+  @media (pointer:coarse), (max-width:740px) {
+    .cta a, .foot a { display:inline-flex; align-items:center; min-height:44px; }
+    .cta a { margin-top:10px; }
+  }
+.contact-footer{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;border-top:1px solid #cdd3dd;padding-top:20px;margin-top:28px;font-size:13px;line-height:1.6;color:#46536a}.contact-footer a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}.contact-footer span:first-child{width:100%}
+.cta a{min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+
+/* Mobile spacing follows the storefront rhythm without changing desktop. */
+@media(max-width:860px){
+  .wrap{padding-top:48px;padding-bottom:64px}
+  h1{margin-bottom:16px}
+  .sub,.cta{font-size:1rem;line-height:1.65}
+  .cta a{display:flex;width:fit-content}
+  .sub{margin-bottom:32px}
+  .card{margin-bottom:32px;padding:24px 18px}
+  .card h2{margin-bottom:20px;line-height:1.35}
+  .hint{font-size:.875rem;line-height:1.6;margin-top:8px}
+  .formula{margin-top:24px;font-size:.875rem;line-height:1.6}
+  .foot{margin-top:32px;line-height:1.65}
+}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Utility Rebate Estimator - ZeroHand Labs">
+<meta property="og:description" content="Free estimator for commercial contractors. See what a lighting or HVAC job could be carrying in utility rebates, from published program rates.">
+<meta property="og:url" content="https://zerohandlabs.com/estimator/">
+<meta property="og:site_name" content="ZeroHand Labs">
+<meta property="og:image" content="https://zerohandlabs.com/og-operator-verification.jpg">
+<meta property="og:image:alt" content="ZeroHand Labs, utility rebate audits for contractors.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Utility Rebate Estimator - ZeroHand Labs">
+<meta name="twitter:description" content="Free estimator for commercial contractors. See what a lighting or HVAC job could be carrying in utility rebates, from published program rates.">
+<meta name="twitter:image" content="https://zerohandlabs.com/og-operator-verification.jpg">
+<meta name="twitter:image:alt" content="ZeroHand Labs, utility rebate audits for contractors.">
+</head>
+<body>
+<div class="wrap">
+  <h1>Utility Rebate Estimator</h1>
+  <p class="sub">Your lighting and HVAC jobs may have rebate money sitting unclaimed. Pick your utility, enter the job size, and see the estimate from that program's published rates. It takes about a minute, and the audit that confirms the real number is free.</p>
+
+  <div class="card">
+    <h2>1. Your utility and the job</h2>
+    <label for="market">Utility program</label>
+    <select id="market">
+      <option value="austin">Austin Energy (Austin, TX)</option>
+      <option value="cps">CPS Energy (San Antonio, TX)</option>
+      <option value="entergy-tx">Entergy Texas (Beaumont / Conroe, TX)</option>
+      <option value="pso">PSO (Tulsa, OK)</option>
+      <option value="srp">SRP (Phoenix, AZ)</option>
+      <option value="elpaso">El Paso Electric (El Paso, TX)</option>
+      <option value="tnmp">TNMP (Texas clusters)</option>
+      <option value="georgia">Georgia Power (GA)</option>
+    </select>
+    <label for="ptype">Project type</label>
+    <select id="ptype">
+      <option value="lighting">Lighting retrofit (LED)</option>
+      <option value="hvac">HVAC</option>
+    </select>
+    <p class="hint">Not sure which utility covers the job site? Run the free audit and we will confirm the territory from the job address.</p>
+  </div>
+
+  <div class="card" id="lightingCard">
+    <h2>2. The lighting job</h2>
+    <div class="row">
+      <div>
+        <label for="fixtures">Number of fixtures</label>
+        <input id="fixtures" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 200">
+      </div>
+      <div>
+        <label for="hours">Operating hours per year</label>
+        <input id="hours" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 3500">
+        <p class="hint">A warehouse running 12 hours a day, 6 days a week is about 3,700 hours.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="oldW">Existing wattage per fixture (W)</label>
+        <input id="oldW" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 400">
+      </div>
+      <div>
+        <label for="newW">New LED wattage per fixture (W)</label>
+        <input id="newW" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 150">
+      </div>
+    </div>
+    <div id="srpExtra" style="display:none">
+      <label for="srpSpace">Where is the lighting?</label>
+      <select id="srpSpace">
+        <option value="interior">Interior</option>
+        <option value="exterior">Exterior</option>
+      </select>
+    </div>
+    <div id="elpasoExtra" style="display:none">
+      <label for="epSize">Facility size</label>
+      <select id="epSize">
+        <option value="large">Large commercial (100 kW demand or more)</option>
+        <option value="small">Small commercial (under 100 kW demand)</option>
+      </select>
+    </div>
+    <div id="austinExtra" style="display:none">
+      <label for="controlsKW">kW covered by new lighting controls (optional)</label>
+      <input id="controlsKW" type="number" min="0" step="0.1" inputmode="decimal" placeholder="0">
+      <p class="hint">Austin Energy pays separately for controls, at $225 per kW covered. Leave at 0 if the job has no new controls.</p>
+    </div>
+    <div id="costExtra" style="display:none">
+      <label for="projCost">Total installed project cost, $ (optional)</label>
+      <input id="projCost" type="number" min="0" step="1" inputmode="decimal" placeholder="e.g. 40000">
+      <p class="hint" id="costHint">This program caps the incentive as a share of project cost. Enter the cost and the estimate applies the cap.</p>
+    </div>
+  </div>
+
+  <div class="card" id="hvacCard" style="display:none">
+    <h2>2. The HVAC job</h2>
+    <div id="hvacKw" style="display:none">
+      <div class="row">
+        <div>
+          <label for="hvacKW">Demand reduction (kW)</label>
+          <input id="hvacKW" type="number" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 25">
+        </div>
+        <div>
+          <label for="hvacHours">Operating hours per year</label>
+          <input id="hvacHours" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 3000">
+        </div>
+      </div>
+      <p class="hint">Entergy Texas pays HVAC on demand and energy saved: $250 per kW reduced plus $0.02 per kWh saved per year.</p>
+    </div>
+    <div id="hvacTons" style="display:none">
+      <label for="tons">System size (tons)</label>
+      <input id="tons" type="number" min="0" step="0.5" inputmode="decimal" placeholder="e.g. 40">
+      <p class="hint">Georgia Power pays packaged AC and heat pump replacements over 65,000 Btu/h at $50 to $80 per ton, depending on the equipment tier.</p>
+    </div>
+    <p class="hint" id="hvacNote" style="display:none">In this program, HVAC incentives are set measure by measure from the equipment and the savings calculation, so a wattage estimator cannot price them honestly. The free audit prices your HVAC job from its actual details, at no cost.</p>
+  </div>
+
+  <div class="card">
+    <h2>3. Your estimate</h2>
+    <p class="hint" id="calculation-status" role="status">Enter the job details above to see the estimate.</p>
+    <noscript><p class="hint">Enable JavaScript to calculate. The rates for each program are listed in the notes under the estimate.</p></noscript>
+    <div class="results">
+      <div class="stat big"><div class="k">Estimated rebate</div><div class="v" id="rEst">Not set</div><div class="n" id="rEstNote">From published program rates and your inputs.</div></div>
+      <div class="stat"><div class="k">Savings behind it</div><div class="v" id="rSave">Not set</div><div class="n" id="rSaveNote">Demand and energy reduction from your entries.</div></div>
+    </div>
+    <p class="formula" id="rMath" style="display:none"></p>
+    <p class="gate" id="rGate" style="display:none"></p>
+    <p class="hint">This is an estimate, not a promise. The real figure depends on program approval, verified savings, program caps, and funds still being available. The free audit confirms what your jobs actually qualify for, and you keep the findings either way.</p>
+  </div>
+
+  <div class="card cta">
+    <strong>Get the real number, free.</strong> The estimator works from one job. The audit checks your recent and upcoming jobs against the program rules and puts a dollar figure on each one: what is still claimable, what was lost to a missed step, and what is still saveable. It costs nothing, and if we file and no money comes back, you pay nothing. Email <a id="ctaMail" href="mailto:sam@getzerohandlabs.com?subject=Free%20rebate%20audit%20request">sam@getzerohandlabs.com</a> or call <a href="tel:+15128147093">+1 (512) 814-7093</a> to start yours.<p>We reply within one business hour, Mon-Fri 8-6 CT.</p>
+  </div>
+
+  <p class="foot">Built from your entries and published program rates only. Nothing here is a guaranteed rebate or a promised result; eligibility is confirmed by the free audit. <a href="/privacy-policy/#tools">Privacy details</a>.</p>
+<footer class="contact-footer"><span>ZeroHand Labs · Austin, TX</span><a href="mailto:sam@getzerohandlabs.com">sam@getzerohandlabs.com</a><a href="tel:+15128147093">+1 (512) 814-7093</a><span>Mon-Fri 8-6 CT</span><a href="/privacy-policy/">Privacy policy</a><a href="/terms/">Terms</a></footer>
+</div>
+
+<script>
+  function $(id) { return document.getElementById(id); }
+  function money(v) { return "$" + Math.round(v).toLocaleString("en-US"); }
+  function num(id) { var v = $(id).value.trim(); return v === "" ? null : Number(v); }
+
+  var GATES = {
+    "austin": "The catch in Austin: the application has to be submitted before the install starts. Installed first, the rebate is $0, and there is no way to file after the fact.",
+    "cps": "The catch at CPS Energy: a pre-inspection of the existing equipment has to happen before the initial application and before any installation. Rip the old fixtures out first and the baseline is gone.",
+    "entergy-tx": "The catch at Entergy Texas: the existing equipment has to be pre-inspected before anything is removed, and the finished project has to be post-inspected by November 15 of the program year.",
+    "pso": "The catch at PSO: pre-approval has to come before you purchase equipment on bigger jobs, including any project with an estimated rebate of $5,000 or more. Buy first and the job can be ineligible.",
+    "srp": "The catch at SRP: retrofit lighting needs written pre-approval before you purchase, install, or even sign a purchase order. The order of steps is the whole game.",
+    "elpaso": "The catch at El Paso Electric: funds are reserved for a short window and the pre-inspection has to happen before any equipment comes out. Projects have to be complete by November 30 of the program year.",
+    "tnmp": "The catch at TNMP: the customer enrolls first, and custom projects need pre-approval before the work. Getting the sequence right is what keeps the rebate alive.",
+    "georgia": "The Georgia Power angle: prescriptive lighting has no pre-approval gate, but the full documentation package is due within 60 days of project completion. Miss that window and the money is gone."
+  };
+
+  var COST_MARKETS = { "cps": true, "pso": true, "georgia": true };
+
+  function refreshVisibility() {
+    var m = $("market").value, t = $("ptype").value;
+    $("lightingCard").style.display = t === "lighting" ? "" : "none";
+    $("hvacCard").style.display = t === "hvac" ? "" : "none";
+    $("srpExtra").style.display = (t === "lighting" && m === "srp") ? "" : "none";
+    $("elpasoExtra").style.display = (t === "lighting" && m === "elpaso") ? "" : "none";
+    $("austinExtra").style.display = (t === "lighting" && m === "austin") ? "" : "none";
+    $("costExtra").style.display = (t === "lighting" && COST_MARKETS[m]) ? "" : "none";
+    if (t === "hvac") {
+      $("hvacKw").style.display = m === "entergy-tx" ? "" : "none";
+      $("hvacTons").style.display = m === "georgia" ? "" : "none";
+      $("hvacNote").style.display = (m !== "entergy-tx" && m !== "georgia") ? "" : "none";
+    }
+  }
+
+  function setResult(estText, estNote, saveText, saveNote, mathText, statusText) {
+    $("rEst").textContent = estText;
+    $("rEstNote").textContent = estNote;
+    $("rSave").textContent = saveText;
+    $("rSaveNote").textContent = saveNote;
+    if (mathText) { $("rMath").style.display = ""; $("rMath").textContent = mathText; }
+    else { $("rMath").style.display = "none"; }
+    $("calculation-status").textContent = statusText;
+  }
+
+  function calc() {
+    refreshVisibility();
+    var m = $("market").value, t = $("ptype").value;
+    var marketName = $("market").options[$("market").selectedIndex].text;
+    $("rGate").style.display = "";
+    $("rGate").textContent = GATES[m];
+
+    if (t === "hvac") {
+      if (m === "entergy-tx") {
+        var kw = num("hvacKW"), hrs = num("hvacHours");
+        if (kw === null || hrs === null || !(kw >= 0) || !(hrs >= 0)) {
+          setResult("Not set", "Enter the demand reduction and hours.", "Not set", "Demand and energy reduction from your entries.", null, "Enter the HVAC demand reduction and operating hours.");
+          updateMail(marketName, null);
+          return;
+        }
+        var kwh = kw * hrs;
+        var est = kw * 250 + kwh * 0.02;
+        setResult(money(est), "Entergy Texas HVAC rate: $250 per kW reduced plus $0.02 per kWh saved.",
+          kw.toLocaleString("en-US") + " kW / " + Math.round(kwh).toLocaleString("en-US") + " kWh per year", "From your entries.",
+          "The math: " + kw + " kW x $250 = " + money(kw * 250) + ", plus " + Math.round(kwh).toLocaleString("en-US") + " kWh x $0.02 = " + money(kwh * 0.02) + ".",
+          "Estimate calculated. The free audit confirms the real figure.");
+        updateMail(marketName, "HVAC job, " + kw + " kW reduced, about " + money(est) + " estimated");
+        return;
+      }
+      if (m === "georgia") {
+        var tons = num("tons");
+        if (tons === null || !(tons >= 0)) {
+          setResult("Not set", "Enter the system size in tons.", "Not set", "From your entries.", null, "Enter the HVAC system size.");
+          updateMail(marketName, null);
+          return;
+        }
+        var lo = tons * 50, hi = tons * 80;
+        setResult(money(lo) + " to " + money(hi), "Georgia Power packaged AC and heat pump rate: $50 to $80 per ton, tier depends on the equipment.",
+          tons.toLocaleString("en-US") + " tons", "System size from your entry.",
+          "The math: " + tons + " tons x $50 to $80 per ton. Prescriptive rebates are capped at 50% of equipment cost and $100,000 per building per year.",
+          "Estimate calculated. The free audit confirms the real figure.");
+        updateMail(marketName, "HVAC job, " + tons + " tons, about " + money(lo) + " to " + money(hi) + " estimated");
+        return;
+      }
+      setResult("Priced by the audit", "HVAC rates in this program are set measure by measure.", "Not set", "The audit works from your job details.", null, "For HVAC in this program, the free audit is the estimator.");
+      updateMail(marketName, "HVAC job, estimate requested");
+      return;
+    }
+
+    var fx = num("fixtures"), ow = num("oldW"), nw = num("newW"), hrs = num("hours");
+    if (fx === null || ow === null || nw === null || hrs === null || fx < 0 || ow < 0 || nw < 0 || hrs < 0) {
+      setResult("Not set", "From published program rates and your inputs.", "Not set", "Demand and energy reduction from your entries.", null, "Enter fixtures, wattages, and operating hours to see the estimate.");
+      updateMail(marketName, null);
+      return;
+    }
+    if (ow <= nw) {
+      setResult("Not set", "The new fixture has to use less wattage than the existing one.", "Not set", "Demand and energy reduction from your entries.", null, "Check the wattages: the LED wattage should be lower than the existing wattage.");
+      updateMail(marketName, null);
+      return;
+    }
+    var wRed = fx * (ow - nw);
+    var kw = wRed / 1000;
+    var kwh = kw * hrs;
+    var saveText = kw.toLocaleString("en-US", { maximumFractionDigits: 1 }) + " kW / " + Math.round(kwh).toLocaleString("en-US") + " kWh per year";
+    var cost = num("projCost");
+    var est, note, math, single = true;
+
+    if (m === "austin") {
+      var ck = num("controlsKW") || 0;
+      est = kw * 420 + ck * 225;
+      note = "Austin Energy lighting rate: $420 per kW saved" + (ck > 0 ? ", plus $225 per kW of new controls." : ".");
+      math = "The math: " + kw.toFixed(1) + " kW saved x $420 = " + money(kw * 420) + (ck > 0 ? ", plus " + ck + " kW of controls x $225 = " + money(ck * 225) + "." : ".");
+    } else if (m === "cps") {
+      est = kw * 325 + kwh * 0.05;
+      note = "CPS Energy lighting rate: $325 per kW plus $0.05 per kWh saved.";
+      math = "The math: " + kw.toFixed(1) + " kW x $325 = " + money(kw * 325) + ", plus " + Math.round(kwh).toLocaleString("en-US") + " kWh x $0.05 = " + money(kwh * 0.05) + ".";
+      if (cost !== null && cost > 0 && est > cost * 0.6) {
+        est = cost * 0.6;
+        math += " The program caps lighting incentives at 60% of project cost, so the estimate is capped at " + money(est) + ".";
+      }
+    } else if (m === "entergy-tx") {
+      est = kw * 165 + kwh * 0.01;
+      note = "Entergy Texas lighting rate: $165 per kW plus $0.01 per kWh saved.";
+      math = "The math: " + kw.toFixed(1) + " kW x $165 = " + money(kw * 165) + ", plus " + Math.round(kwh).toLocaleString("en-US") + " kWh x $0.01 = " + money(kwh * 0.01) + ".";
+    } else if (m === "pso") {
+      est = kwh * 0.10;
+      note = "PSO pays on energy saved: $0.10 per kWh in the first year.";
+      math = "The math: " + Math.round(kwh).toLocaleString("en-US") + " kWh saved per year x $0.10 = " + money(est) + ".";
+      if (cost !== null && cost > 0 && est > cost) {
+        est = cost;
+        math += " The incentive cannot exceed the project cost, so the estimate is capped at " + money(est) + ".";
+      }
+    } else if (m === "srp") {
+      if ($("srpSpace").value === "exterior") {
+        est = wRed * 0.15;
+        note = "SRP exterior LED rate: $0.15 per watt reduced.";
+        math = "The math: " + Math.round(wRed).toLocaleString("en-US") + " watts reduced x $0.15 = " + money(est) + ".";
+      } else {
+        single = false;
+        var lo2 = wRed * 0.25, hi2 = wRed * 0.35;
+        note = "SRP interior LED rate: $0.25 to $0.35 per watt reduced, set by the fixture pairing in the program catalog.";
+        math = "The math: " + Math.round(wRed).toLocaleString("en-US") + " watts reduced x $0.25 to $0.35 = " + money(lo2) + " to " + money(hi2) + ". The homepage example uses the same rate: 25,000 watts reduced at $0.25 is $6,250.";
+        setResult(money(lo2) + " to " + money(hi2), note, saveText, "From your entries.", math, "Estimate calculated. The free audit confirms the real figure.");
+        updateMail(marketName, "lighting job, " + fx + " fixtures, about " + money(lo2) + " to " + money(hi2) + " estimated");
+        return;
+      }
+    } else if (m === "elpaso") {
+      var rate = $("epSize").value === "small" ? 400 : 240;
+      est = kw * rate;
+      note = "El Paso Electric pays up to $" + rate + " per kW reduced for " + ($("epSize").value === "small" ? "small" : "large") + " commercial. The final rate is set by verified savings, so treat this as the top of the range.";
+      math = "The math: " + kw.toFixed(1) + " kW reduced x up to $" + rate + " = up to " + money(est) + ".";
+    } else if (m === "tnmp") {
+      var byKw = kw * 400, byKwh = kwh * 0.105;
+      est = Math.max(byKw, byKwh);
+      note = "TNMP pays $400 per kW saved or $0.105 per kWh saved, whichever is greater.";
+      math = "The math: " + kw.toFixed(1) + " kW x $400 = " + money(byKw) + "; " + Math.round(kwh).toLocaleString("en-US") + " kWh x $0.105 = " + money(byKwh) + ". TNMP pays the greater of the two.";
+    } else if (m === "georgia") {
+      var tier = ow > 401 ? 125 : (ow >= 251 ? 75 : 40);
+      est = fx * tier;
+      note = "Georgia Power high-bay rate: $" + tier + " per fixture for an existing fixture at " + ow + " W.";
+      math = "The math: " + fx + " fixtures x $" + tier + " = " + money(est) + ". The rate tier comes from the existing fixture wattage: $125 over 401 W, $75 from 251 to 400 W, $40 at 250 W and under.";
+      if (cost !== null && cost > 0 && est > cost * 0.5) {
+        est = cost * 0.5;
+        math += " Prescriptive rebates are capped at 50% of equipment cost, so the estimate is capped at " + money(est) + ".";
+      }
+    }
+    if (!Number.isFinite(est)) {
+      setResult("Not set", "These inputs exceed the calculator's range.", "Not set", "From your entries.", null, "Enter smaller values.");
+      updateMail(marketName, null);
+      return;
+    }
+    setResult(money(est), note, saveText, "From your entries.", math, "Estimate calculated. The free audit confirms the real figure.");
+    updateMail(marketName, "lighting job, " + fx + " fixtures, about " + money(est) + " estimated");
+  }
+
+  function updateMail(marketName, summary) {
+    var body = "Hi ZeroHand Labs,\n\nI would like a free rebate audit.\n\nUtility: " + marketName + (summary ? "\nEstimator result: " + summary + "." : "") + "\n\nThanks.";
+    $("ctaMail").href = "mailto:sam@getzerohandlabs.com?subject=" + encodeURIComponent("Free rebate audit request") + "&body=" + encodeURIComponent(body);
+    $("ctaMail").textContent = "sam@getzerohandlabs.com";
+  }
+
+  ["market", "ptype", "fixtures", "hours", "oldW", "newW", "controlsKW", "projCost", "srpSpace", "epSize", "hvacKW", "hvacHours", "tons"].forEach(function (id) {
+    $(id).addEventListener("input", calc);
+    $(id).addEventListener("change", calc);
+  });
+  calc();
+</script>
+<script>
+  // Anonymous session counter, same pattern as the other site calculators:
+  // fires once per browser session, on the first real input. Sends no
+  // values; it only counts that an engaged session happened.
+  (function () {
+    var KEY = "rebate-estimator-sessions", FLAG = "zhCounted_" + KEY;
+    try { if (sessionStorage.getItem(FLAG)) return; } catch (e) { return; }
+    function fire() {
+      try { sessionStorage.setItem(FLAG, "1"); } catch (e) {}
+      try { fetch("https://abacus.jasoncameron.dev/hit/zerohandlabs/" + KEY, { keepalive: true, mode: "no-cors" }).catch(function () {}); } catch (e) {}
+    }
+    document.addEventListener("input", fire, { once: true });
+    document.addEventListener("change", fire, { once: true });
+  })();
+</script>
+</body>
+</html>
